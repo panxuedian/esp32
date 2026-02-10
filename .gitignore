@@ -1,0 +1,24 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build / 生成文件
+compile_commands.json
+*.elf
+*.bin
+*.map
+partitions.bin
+bootloader.bin
+
+# IDE / 编辑器
+.vscode/
+# .cursor/
+*.code-workspace
+
+# 缓存
+.cache/
+
+# 系统
+.DS_Store
+Thumbs.db

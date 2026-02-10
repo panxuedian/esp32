@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "esp32-wokwi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 70, "left": -120, "attrs": { "value": "330" } },
+    { "type": "wokwi-led", "id": "led1", "top": 35, "left": -120, "attrs": { "color": "blue" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 140, "left": -100, "attrs": { "color": "green", "label": "SW1" } },
+    { "type": "wokwi-pushbutton", "id": "btn2", "top": 140, "left": -40, "attrs": { "color": "blue", "label": "SW2" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "r1:1", "led1:A", "green", [ "v0.07", "h-10" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h0" ] ],
+    [ "esp:2", "r1:2", "green", [ "h0" ] ],
+    [ "esp:4", "btn1:1.l", "orange", [] ],
+    [ "esp:GND.2", "btn1:2.r", "black", [] ],
+    [ "esp:3V3", "btn2:1.l", "red", [] ],
+    [ "btn2:2.r", "esp:13", "blue", [] ]
+  ],
+  "dependencies": {}
+}
