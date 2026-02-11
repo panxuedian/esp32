@@ -44,6 +44,10 @@ esp32/
 | [experiments/04-adc-pwm-led](experiments/04-adc-pwm-led) | 电位器调光 | ADC + PWM、analogWrite、map 映射 |
 | [experiments/05-serial-cmd-led](experiments/05-serial-cmd-led) | 串口命令调光 | 串口输入、Serial.parseInt、PWM |
 | [experiments/06-gpio-interrupt](experiments/06-gpio-interrupt) | GPIO 中断 | attachInterrupt、FALLING、volatile 标志 |
+| [experiments/07-nonblocking-blink](experiments/07-nonblocking-blink) | 非阻塞闪烁 | millis()、时间片、替代 delay() |
+| [experiments/08-timer-interrupt](experiments/08-timer-interrupt) | 定时器中断 | timerBegin、timerAlarmWrite、周期性 ISR |
+| [experiments/09-button-debounce](experiments/09-button-debounce) | 按键防抖 | 软件防抖、中断 + millis() 时间窗 |
+| [experiments/10-freertos-tasks](experiments/10-freertos-tasks) | FreeRTOS 多任务 | xTaskCreate、vTaskDelay、多任务并行 |
 
 ---
 
