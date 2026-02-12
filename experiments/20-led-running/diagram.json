@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "esp32-wokwi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": -80, "left": 120, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -80, "left": 200, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": -80, "left": 280, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": -80, "left": 360, "attrs": { "value": "330" } },
+    { "type": "wokwi-led", "id": "led1", "top": -120, "left": 120, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": -120, "left": 200, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led3", "top": -120, "left": 280, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led4", "top": -120, "left": 360, "attrs": { "color": "yellow" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:2", "r1:2", "green", [] ],
+    [ "r1:1", "led1:A", "green", [] ],
+    [ "esp:GND.1", "led1:C", "black", [] ],
+    [ "esp:4", "r2:2", "green", [] ],
+    [ "r2:1", "led2:A", "green", [] ],
+    [ "esp:GND.2", "led2:C", "black", [] ],
+    [ "esp:5", "r3:2", "green", [] ],
+    [ "r3:1", "led3:A", "green", [] ],
+    [ "esp:GND.3", "led3:C", "black", [] ],
+    [ "esp:15", "r4:2", "green", [] ],
+    [ "r4:1", "led4:A", "green", [] ],
+    [ "esp:GND.4", "led4:C", "black", [] ]
+  ],
+  "dependencies": {}
+}

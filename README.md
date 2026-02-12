@@ -48,6 +48,16 @@ esp32/
 | [experiments/08-timer-interrupt](experiments/08-timer-interrupt) | 定时器中断 | timerBegin、timerAlarmWrite、周期性 ISR |
 | [experiments/09-button-debounce](experiments/09-button-debounce) | 按键防抖 | 软件防抖、中断 + millis() 时间窗 |
 | [experiments/10-freertos-tasks](experiments/10-freertos-tasks) | FreeRTOS 多任务 | xTaskCreate、vTaskDelay、多任务并行 |
+| [experiments/11-freertos-queue](experiments/11-freertos-queue) | FreeRTOS 队列 | xQueueCreate、xQueueSend/Receive、任务间通信 |
+| [experiments/12-freertos-mutex](experiments/12-freertos-mutex) | FreeRTOS 互斥量 | xSemaphoreCreateMutex、Take/Give、共享 Serial 保护 |
+| [experiments/13-freertos-semaphore](experiments/13-freertos-semaphore) | FreeRTOS 二值信号量 | xSemaphoreCreateBinary、Give/Take、事件通知 |
+| [experiments/14-freertos-counting-semaphore](experiments/14-freertos-counting-semaphore) | FreeRTOS 计数信号量 | xSemaphoreCreateCounting、资源池、多次 Give 累加 |
+| [experiments/15-freertos-event-group](experiments/15-freertos-event-group) | FreeRTOS 事件组 | xEventGroupCreate、SetBits、WaitBits、多条件组合 |
+| [experiments/16-freertos-software-timer](experiments/16-freertos-software-timer) | FreeRTOS 软件定时器 | xTimerCreate、xTimerStart、定时器回调、二值信号量 |
+| [experiments/17-freertos-task-notify](experiments/17-freertos-task-notify) | FreeRTOS 任务通知 | xTaskNotify、xTaskNotifyWait、一对一轻量通知、带值 |
+| [experiments/18-watchdog](experiments/18-watchdog) | 看门狗 | 任务看门狗、esp_task_wdt_add、esp_task_wdt_reset |
+| [experiments/19-deep-sleep](experiments/19-deep-sleep) | 深度睡眠 | esp_sleep_enable_timer_wakeup、esp_deep_sleep_start、唤醒原因 |
+| [experiments/20-led-running](experiments/20-led-running) | 多 LED 流水灯 | 多路 GPIO 输出、数组管理引脚、流水灯 |
 
 ---
 
