@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { ChapterBase } from "./chapter-writer.ts";
 import type {
   ExtensionAPI,
   ExtensionCommandContext,
@@ -40,6 +41,7 @@ export interface LearningRuntime {
   roadmap: LearningRoadmap;
   roadmapView: RoadmapViewNode[];
   chapterDraft: ChapterProposal | null;
+  chapterBase: ChapterBase | null;
   refreshRoadmap(): void;
   refreshWidget(ctx: ExtensionContext): void;
   persistDraft(session: ActiveSession): Promise<void>;
@@ -137,6 +139,7 @@ export function registerLearningCommands(pi: ExtensionAPI, runtime: LearningRunt
       runtime.active = session;
       await runtime.persistDraft(session);
       runtime.progress.experiments[experiment.key].status = "learning";
+      runtime.refreshRoadmap();
       pi.setSessionName(`学习 ${experiment.key.slice(0, 2)}：${experiment.title}`);
       runtime.refreshWidget(ctx);
       pi.sendUserMessage(
@@ -275,6 +278,7 @@ export function registerLearningCommands(pi: ExtensionAPI, runtime: LearningRunt
         runtime.progress = updatedProgress;
         await runtime.clearDraft();
         runtime.active = null;
+        runtime.refreshRoadmap();
         runtime.refreshWidget(ctx);
         notify(ctx, "学习记录已保存");
       } catch (error) {

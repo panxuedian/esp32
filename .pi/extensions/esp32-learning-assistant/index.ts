@@ -12,6 +12,7 @@ import { discoverExperiments, loadExperimentContext } from "./experiments.ts";
 import { captureGitSnapshot, diffGitSnapshot } from "./git.ts";
 import { loadPersonalizedRoadmap, loadProfile } from "./profile.ts";
 import { deriveRoadmap, loadBaseRoadmap, mergeRoadmap } from "./roadmap.ts";
+import { registerRoadmapCommands } from "./roadmap-commands.ts";
 import { recommendRoadmapNext } from "./recommend.ts";
 import { registerRoadmapTools } from "./roadmap-tools.ts";
 import { deleteDraft, loadDraft, loadProgress, saveDraft } from "./state.ts";
@@ -28,6 +29,7 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
     roadmap: { schemaVersion: 1, baseVersion: 1, goal: "", nodes: [] },
     roadmapView: [],
     chapterDraft: null,
+    chapterBase: null,
     refreshRoadmap() {
       runtime.roadmapView = deriveRoadmap(runtime.roadmap, runtime.experiments, runtime.progress, runtime.active);
     },
@@ -87,6 +89,7 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
   };
 
   registerLearningCommands(pi, runtime);
+  registerRoadmapCommands(pi, runtime);
   registerLearningTools(pi, {
     getSession: () => runtime.active,
     getExperiment: () => runtime.experiments.find((item) => item.key === runtime.active?.experimentKey) ?? null,
