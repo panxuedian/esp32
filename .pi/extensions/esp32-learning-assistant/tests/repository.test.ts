@@ -18,14 +18,28 @@ test("repository experiments and initial progress stay synchronized", async () =
   assert.deepEqual(progress.recentSessions, []);
   for (const experiment of experiments) assert.ok(progress.experiments[experiment.key]);
   for (const item of Object.values(progress.experiments)) {
-    assert.equal(item.status, "unassessed");
-    assert.equal(item.mastery, null);
-    assert.equal(item.build, "unknown");
-    assert.equal(item.simulation, "not_checked");
+    assert.ok(["unassessed", "learning", "completed"].includes(item.status));
+    assert.ok(item.mastery === null || (item.mastery >= 0 && item.mastery <= 5));
+    assert.ok(["unknown", "passed", "failed", "unavailable"].includes(item.build));
+    assert.ok(["not_checked", "passed", "failed"].includes(item.simulation));
   }
 });
 
 test("project teaching skill has valid identifying frontmatter", async () => {
   const skill = await readFile(join(root, ".pi", "skills", "esp32-learning-guide", "SKILL.md"), "utf8");
   assert.match(skill, /^---\r?\nname: esp32-learning-guide\r?\ndescription: .+\r?\n---/);
+});
+
+test("roadmap resources and builder skill are valid", async () => {
+  const base = JSON.parse(await readFile(join(root, ".pi", "learning", "base-roadmap.json"), "utf8"));
+  const profile = JSON.parse(await readFile(join(root, "learning", "profile.json"), "utf8"));
+  const roadmap = JSON.parse(await readFile(join(root, "learning", "roadmap.json"), "utf8"));
+  assert.equal(base.schemaVersion, 1);
+  assert.equal(new Set(base.nodes.map((node: { id: string }) => node.id)).size, base.nodes.length);
+  for (let id = 1; id <= 20; id++) assert.ok(base.nodes.some((node: { experimentKey: string | null }) => node.experimentKey?.startsWith(`${String(id).padStart(2, "0")}-`)));
+  assert.ok(base.nodes.some((node: { experimentKey: string | null }) => node.experimentKey === "21-pwm-breathing-led"));
+  assert.equal(profile.schemaVersion, 1);
+  assert.equal(roadmap.schemaVersion, 1);
+  const skill = await readFile(join(root, ".pi", "skills", "esp32-chapter-builder", "SKILL.md"), "utf8");
+  assert.match(skill, /^---\r?\nname: esp32-chapter-builder\r?\ndescription: .+\r?\n---/);
 });

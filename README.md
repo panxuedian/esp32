@@ -93,7 +93,25 @@ pio run -t compiledb
 
 仓库内置项目级 pi Extension 和 Skill，用于快速了解实验知识、记录构建结果并生成 Markdown/JSON 学习档案。首次使用时需要在 pi 中信任本项目，然后执行 `/reload`。
 
-最短学习流程：
+先设置目标并查看前置依赖路线：
+
+```text
+/learn-goal 掌握 ESP32 底层、FreeRTOS 和低功耗设计
+/learn-roadmap
+/learn-next
+```
+
+当路线缺少实验时，可以生成一个确认后才落地的新章节：
+
+```text
+/learn-create FreeRTOS 任务优先级
+# 模型记录提案后
+/learn-create-apply
+```
+
+`/learn-create-apply` 会分配下一个编号、创建五个规定文件、更新两个实验索引和路线，然后分别报告结构检查、PlatformIO 构建和未验证的 Wokwi 状态。使用 `/learn-create-cancel` 可丢弃尚未应用的提案。
+
+最短实验学习流程：
 
 ```text
 /learn-start 1
@@ -107,6 +125,7 @@ pio run -t compiledb
 常用命令：
 
 - `/learn-status`：查看当前实验、验证状态和下一步建议
+- `/learn-roadmap`：查看已完成、可学习、锁定和待创建章节
 - `/learn-review [编号]`：可选的简短回顾，不会安排强制复习
 - `/learn-finish`：预览并确认后才写入正式学习记录
 
