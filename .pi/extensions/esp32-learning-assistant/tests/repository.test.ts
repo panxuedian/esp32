@@ -27,5 +27,5 @@ test("repository experiments and initial progress stay synchronized", async () =
 
 test("project teaching skill has valid identifying frontmatter", async () => {
   const skill = await readFile(join(root, ".pi", "skills", "esp32-learning-guide", "SKILL.md"), "utf8");
-  assert.match(skill, /^---\nname: esp32-learning-guide\ndescription: .+\n---/);
+  assert.match(skill, /^---\r?\nname: esp32-learning-guide\r?\ndescription: .+\r?\n---/);
 });
