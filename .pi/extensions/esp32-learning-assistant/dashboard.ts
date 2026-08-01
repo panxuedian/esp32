@@ -1,4 +1,3 @@
-import type { ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import type { LearningRuntime } from "./commands.ts";
 import { recommendNext, type Recommendation } from "./recommend.ts";
 import type { LearningSessionSummary } from "./types.ts";
@@ -85,35 +84,3 @@ export function renderWidgetLines(runtime: LearningRuntime, now = new Date()): s
   ];
 }
 
-export async function showLearningDashboard(
-  ctx: ExtensionCommandContext,
-  runtime: LearningRuntime,
-): Promise<void> {
-  const model = createDashboardModel(runtime);
-  if (ctx.mode !== "tui") {
-    console.log(renderDashboardText(model));
-    return;
-  }
-  await ctx.ui.custom<void>((tui, theme, _keybindings, done) => {
-    let offset = 0;
-    return {
-      render(width: number): string[] {
-        const all = renderDashboardText(model, width).split("\n");
-        const height = Math.max(8, tui.terminal.rows - 4);
-        const visible = all.slice(offset, offset + height);
-        return [
-          theme.fg("accent", visible[0] ?? "ESP32 学习总览"),
-          ...visible.slice(1),
-          theme.fg("dim", "↑↓ 滚动 · Esc 关闭"),
-        ];
-      },
-      invalidate() {},
-      handleInput(data: string): void {
-        if (data === "\u001b" || data === "\u0003") return done();
-        if (data === "\u001b[A") offset = Math.max(0, offset - 1);
-        if (data === "\u001b[B") offset = Math.min(Math.max(0, model.rows.length - 1), offset + 1);
-        tui.requestRender();
-      },
-    };
-  });
-}

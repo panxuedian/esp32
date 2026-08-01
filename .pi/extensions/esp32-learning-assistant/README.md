@@ -13,8 +13,10 @@
 - `build.ts`：运行 `pio run` 并限制诊断输出
 - `git.ts`：只读捕获实验目录 Git 快照和差异
 - `recommend.ts`：优先推荐新知识和缺少的验证
+- `status.ts`：生成纯文本学习状态
 - `markdown.ts`：生成每日记录、实验总结和总览
-- `dashboard.ts`：Widget、文本总览和 TUI 面板
+- `dashboard.ts`：生成纯 Dashboard 模型、文本和 Widget
+- `dashboard-ui.ts`：适配 pi TUI 面板和键盘输入
 - `types.ts`：共享领域类型
 
 教学顺序位于 `.pi/skills/esp32-learning-guide/SKILL.md`，可以独立调整，不应把教学提示重新硬编码到 Extension。

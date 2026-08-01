@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { LearningRuntime } from "../commands.ts";
+import { formatLearningStatus } from "../status.ts";
 import type { ActiveSession, ExperimentInfo, LearningProgress } from "../types.ts";
-import { formatLearningStatus, type LearningRuntime } from "../commands.ts";
 
 const experiment: ExperimentInfo = { id: 1, key: "01-blink", title: "LED 闪烁", directory: "/repo/experiments/01-blink", knowledgePoints: [], missingFiles: [] };
 const progress: LearningProgress = {
