@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import type {
   ExtensionAPI,
   ExtensionCommandContext,
@@ -8,6 +10,12 @@ import {
   experimentFromCwd,
   resolveExperiment,
 } from "./experiments.ts";
+import {
+  completeProgress,
+  renderDailyEntry,
+  writeCompletedRecords,
+  type CompletedSessionView,
+} from "./markdown.ts";
 import { recommendNext } from "./recommend.ts";
 import type {
   ActiveSession,
@@ -198,6 +206,119 @@ export function registerLearningCommands(pi: ExtensionAPI, runtime: LearningRunt
       } catch (error) {
         notify(ctx, `构建执行失败：${(error as Error).message}`, "error");
       }
+    },
+  });
+
+  pi.registerCommand("learn-quiz", {
+    description: "开始当前实验的轻量即时测验",
+    handler: async (_args, ctx) => {
+      if (!runtime.active) return notify(ctx, "请先使用 /learn-start 开始学习", "warning");
+      runtime.active = { ...runtime.active, phase: "quiz" };
+      await runtime.persistDraft(runtime.active);
+      runtime.refreshWidget(ctx);
+      pi.sendUserMessage(
+        "请使用 esp32-learning-guide 技能对当前实验进行即时测验。先调用 learning_context，一次只问一题，共 3～5 题；结束后调用 learning_record 记录 quiz 结果。",
+      );
+    },
+  });
+
+  pi.registerCommand("learn-finish", {
+    description: "预览、确认并保存当前学习记录",
+    handler: async (args, ctx) => {
+      if (!runtime.active) return notify(ctx, "当前没有进行中的学习", "warning");
+      const experiment = experimentFor(runtime, runtime.active.experimentKey);
+      if (!experiment) return notify(ctx, "当前实验已不存在", "error");
+
+      let simulation = runtime.active.simulation;
+      let mastery = runtime.active.mastery;
+      let reflection = runtime.active.reflection;
+      if (ctx.mode === "tui") {
+        const simulationChoice = await ctx.ui.select("Wokwi 仿真结果", ["通过", "失败", "未验证"]);
+        if (!simulationChoice) return;
+        simulation = simulationChoice === "通过" ? "passed" : simulationChoice === "失败" ? "failed" : "not_checked";
+        const masteryChoice = await ctx.ui.select("当前掌握度", [
+          "0 - 未开始",
+          "1 - 已浏览",
+          "2 - 能跟着完成",
+          "3 - 能解释原理",
+          "4 - 能独立实现",
+          "5 - 能迁移应用和排错",
+        ]);
+        if (!masteryChoice) return;
+        mastery = Number(masteryChoice.slice(0, 1));
+        reflection = (await ctx.ui.editor("最后补充（可留空）", reflection))?.trim() ?? reflection;
+      } else {
+        const [simulationArg, masteryArg] = args.trim().split(/\s+/);
+        if (!(["passed", "failed", "not_checked"] as string[]).includes(simulationArg) || !/^[0-5]$/.test(masteryArg ?? "")) {
+          return notify(ctx, "非交互模式用法：/learn-finish passed|failed|not_checked 0-5", "warning");
+        }
+        simulation = simulationArg as typeof simulation;
+        mastery = Number(masteryArg);
+      }
+
+      runtime.active = { ...runtime.active, phase: "finishing", simulation, mastery, reflection };
+      await runtime.persistDraft(runtime.active);
+      runtime.refreshWidget(ctx);
+      if (!runtime.active.completion) {
+        pi.sendUserMessage(
+          "请使用 esp32-learning-guide 技能总结当前实验。调用 learning_context 后，通过 learning_record 的 completion 动作记录简短总结、知识点、踩坑和一个实践下一步。完成后提醒我再次执行 /learn-finish。",
+        );
+        return;
+      }
+
+      let gitChanges: string[] = [];
+      if (runtime.active.gitStart) {
+        try {
+          gitChanges = await runtime.diffGit(experiment, runtime.active.gitStart);
+        } catch (error) {
+          notify(ctx, `无法读取 Git 差异：${(error as Error).message}`, "warning");
+        }
+      }
+      const finishedAt = new Date().toISOString();
+      const view: CompletedSessionView = {
+        experiment,
+        session: runtime.active,
+        finishedAt,
+        durationMs: Math.max(0, Date.parse(finishedAt) - Date.parse(runtime.active.startedAt)),
+        gitChanges,
+      };
+      const preview = renderDailyEntry(view);
+      if (ctx.mode === "tui") await ctx.ui.editor("学习记录预览", preview);
+      else console.log(preview);
+      const confirmed = ctx.hasUI ? await ctx.ui.confirm("确认写入学习记录？", `${experiment.key} ${experiment.title}`) : true;
+      if (!confirmed) return notify(ctx, "已保留学习草稿，未写入正式记录", "warning");
+
+      try {
+        const updatedProgress = completeProgress(runtime.progress, experiment, runtime.active, finishedAt);
+        await writeCompletedRecords(runtime.root, view, updatedProgress, runtime.experiments);
+        runtime.progress = updatedProgress;
+        await runtime.clearDraft();
+        runtime.active = null;
+        runtime.refreshWidget(ctx);
+        notify(ctx, "学习记录已保存");
+      } catch (error) {
+        notify(ctx, `保存失败，草稿已保留：${(error as Error).message}`, "error");
+      }
+    },
+  });
+
+  pi.registerCommand("learn-review", {
+    description: "快速回顾一个已完成实验",
+    handler: async (args, ctx) => {
+      const experiment = await chooseExperiment(args, ctx, runtime);
+      if (!experiment) return;
+      const path = join(runtime.root, "learning", "reviews", `${experiment.key}.md`);
+      try {
+        await readFile(path, "utf8");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+          return notify(ctx, "该实验还没有学习总结，请先完成一次学习", "warning");
+        }
+        return notify(ctx, `无法读取总结：${(error as Error).message}`, "error");
+      }
+      pi.sendUserMessage(
+        `请使用 esp32-learning-guide 技能，根据 ${path} 为我快速回顾 ${experiment.key} ${experiment.title}，然后问 1～2 个检查问题。不要安排强制复习计划。`,
+      );
     },
   });
 }

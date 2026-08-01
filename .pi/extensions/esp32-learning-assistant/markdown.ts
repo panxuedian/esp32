@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { atomicWriteText, saveProgress } from "./state.ts";
+import { atomicWriteText, saveProgress, validateMastery } from "./state.ts";
 import type { ActiveSession, ExperimentInfo, LearningProgress } from "./types.ts";
 
 export interface CompletedSessionView {
@@ -175,6 +175,42 @@ async function readOptional(path: string): Promise<string> {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
     throw error;
   }
+}
+
+export function completeProgress(
+  progress: LearningProgress,
+  experiment: ExperimentInfo,
+  session: ActiveSession,
+  finishedAt: string,
+): LearningProgress {
+  if (!session.completion) throw new Error("A completion draft is required");
+  if (session.mastery === null) throw new Error("A mastery score is required");
+  const mastery = validateMastery(session.mastery);
+  const previous = progress.experiments[experiment.key];
+  if (!previous) throw new Error(`Experiment is not registered: ${experiment.key}`);
+  return {
+    ...progress,
+    updatedAt: finishedAt,
+    experiments: {
+      ...progress.experiments,
+      [experiment.key]: {
+        ...previous,
+        status: "completed",
+        mastery,
+        lastStudiedAt: finishedAt,
+        sessionCount: previous.sessionCount + 1,
+        build: session.build?.status ?? "unknown",
+        simulation: session.simulation,
+        knowledgePoints: [...session.completion.knowledgePoints],
+      },
+    },
+    recentSessions: [{
+      finishedAt,
+      experimentKey: experiment.key,
+      title: experiment.title,
+      mastery,
+    }, ...progress.recentSessions].slice(0, 20),
+  };
 }
 
 export async function writeCompletedRecords(
