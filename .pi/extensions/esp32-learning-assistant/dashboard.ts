@@ -83,4 +83,3 @@ export function renderWidgetLines(runtime: LearningRuntime, now = new Date()): s
     `本次：${minutes} 分钟 | 笔记：${runtime.active.notes.length} | 建议：${recommendation.text}`,
   ];
 }
-
