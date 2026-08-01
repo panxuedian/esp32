@@ -89,6 +89,35 @@ pio run -t compiledb
 
 ---
 
+## pi 学习助手
+
+仓库内置项目级 pi Extension 和 Skill，用于快速了解实验知识、记录构建结果并生成 Markdown/JSON 学习档案。首次使用时需要在 pi 中信任本项目，然后执行 `/reload`。
+
+最短学习流程：
+
+```text
+/learn-start 1
+/learn-note observation:LED 每 500ms 翻转
+/learn-build
+/learn-quiz
+/learn-finish
+/learn-dashboard
+```
+
+常用命令：
+
+- `/learn-status`：查看当前实验、验证状态和下一步建议
+- `/learn-review [编号]`：可选的简短回顾，不会安排强制复习
+- `/learn-finish`：预览并确认后才写入正式学习记录
+
+长期记录保存在 [`learning/`](learning/)：`progress.json` 用于进度统计，`logs/` 保存每日日志，`reviews/` 保存实验总结。未完成草稿和完整构建日志位于被忽略的 `.pi/learning-assistant/`。
+
+Wokwi 仿真结果由学习者手动确认。学习助手不会自动修改固件、提交 Git、重置工作区或宣称未经验证的构建/仿真结果。
+
+Extension 维护和测试说明见 [`.pi/extensions/esp32-learning-assistant/README.md`](.pi/extensions/esp32-learning-assistant/README.md)。
+
+---
+
 ## 环境要求
 
 - **VS Code** 或 **Cursor**
