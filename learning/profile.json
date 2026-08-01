@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "goal": "建立完整的 ESP32 基础、并发、可靠性与低功耗能力",
+  "focusTags": [
+    "foundations"
+  ],
+  "updatedAt": "2026-08-01T00:00:00.000Z"
+}

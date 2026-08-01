@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { ActiveSession, ExperimentInfo, LearningProgress } from "../types.ts";
-import { recommendNext } from "../recommend.ts";
+import { recommendNext, recommendRoadmapNext } from "../recommend.ts";
+import type { LearnerProfile, RoadmapViewNode } from "../types.ts";
 
 const experiments: ExperimentInfo[] = [1, 2].map((id) => ({
   id,
@@ -39,6 +40,19 @@ test("prioritizes active learning then new experiments", () => {
   } as ActiveSession;
   assert.equal(recommendNext(experiments, state, active).kind, "continue");
   assert.equal(recommendNext(experiments, state, null).experimentKey, "01-exp");
+});
+
+test("roadmap recommendation respects prerequisites and goal tags", () => {
+  const nodes: RoadmapViewNode[] = [
+    { id: "gpio", title: "GPIO", phase: "foundations", prerequisites: [], concepts: [], tags: ["gpio"], experimentKey: "01-exp", source: "core", state: "available", unmetPrerequisites: [] },
+    { id: "rtos", title: "RTOS", phase: "concurrency", prerequisites: [], concepts: [], tags: ["freertos"], experimentKey: "02-exp", source: "core", state: "available", unmetPrerequisites: [] },
+    { id: "priority", title: "Priority", phase: "concurrency", prerequisites: ["rtos"], concepts: [], tags: ["freertos"], experimentKey: null, source: "ai", state: "locked", unmetPrerequisites: ["rtos"] },
+  ];
+  const profile: LearnerProfile = { schemaVersion: 1, goal: "FreeRTOS", focusTags: ["freertos"], updatedAt: "" };
+  assert.equal(recommendRoadmapNext(nodes, profile, null).nodeId, "rtos");
+  nodes[1] = { ...nodes[1], state: "completed" };
+  nodes[2] = { ...nodes[2], state: "planned", unmetPrerequisites: [] };
+  assert.equal(recommendRoadmapNext(nodes, profile, null).kind, "create");
 });
 
 test("recommends verification before optional low-mastery review", () => {

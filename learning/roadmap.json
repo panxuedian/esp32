@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseVersion": 1,
+  "goal": "建立完整的 ESP32 基础、并发、可靠性与低功耗能力",
+  "nodes": [
+    {"id":"gpio-output","title":"GPIO 输出","phase":"foundations","prerequisites":[],"concepts":["GPIO 输出","数字电平"],"tags":["foundations","gpio"],"experimentKey":"01-blink","source":"core"},
+    {"id":"gpio-input","title":"GPIO 输入与按键","phase":"foundations","prerequisites":["gpio-output"],"concepts":["GPIO 输入","上拉"],"tags":["foundations","gpio"],"experimentKey":"02-button-led","source":"core"},
+    {"id":"adc","title":"ADC 模拟采样","phase":"io-and-timing","prerequisites":["gpio-output"],"concepts":["ADC","模拟输入"],"tags":["sensors","io"],"experimentKey":"03-adc-serial","source":"core"},
+    {"id":"adc-pwm","title":"ADC 与 PWM","phase":"io-and-timing","prerequisites":["adc"],"concepts":["PWM","映射"],"tags":["pwm","io"],"experimentKey":"04-adc-pwm-led","source":"core"},
+    {"id":"serial-command","title":"串口命令","phase":"io-and-timing","prerequisites":["adc-pwm"],"concepts":["串口输入","命令解析"],"tags":["serial","applications"],"experimentKey":"05-serial-cmd-led","source":"core"},
+    {"id":"gpio-interrupt","title":"GPIO 中断","phase":"interrupts","prerequisites":["gpio-input"],"concepts":["中断","ISR"],"tags":["interrupts","internals"],"experimentKey":"06-gpio-interrupt","source":"core"},
+    {"id":"nonblocking-time","title":"非阻塞时序","phase":"io-and-timing","prerequisites":["gpio-output"],"concepts":["millis","非阻塞"],"tags":["timing","foundations"],"experimentKey":"07-nonblocking-blink","source":"core"},
+    {"id":"hardware-timer","title":"硬件定时器中断","phase":"interrupts","prerequisites":["nonblocking-time"],"concepts":["硬件定时器","ISR"],"tags":["interrupts","timing","internals"],"experimentKey":"08-timer-interrupt","source":"core"},
+    {"id":"button-debounce","title":"按键防抖","phase":"interrupts","prerequisites":["gpio-interrupt"],"concepts":["防抖","时间窗"],"tags":["interrupts","gpio"],"experimentKey":"09-button-debounce","source":"core"},
+    {"id":"freertos-tasks","title":"FreeRTOS 多任务","phase":"concurrency","prerequisites":["nonblocking-time"],"concepts":["任务","调度","阻塞"],"tags":["freertos","concurrency","internals"],"experimentKey":"10-freertos-tasks","source":"core"},
+    {"id":"freertos-queue","title":"FreeRTOS 队列","phase":"concurrency","prerequisites":["freertos-tasks"],"concepts":["队列","任务通信"],"tags":["freertos","concurrency"],"experimentKey":"11-freertos-queue","source":"core"},
+    {"id":"freertos-mutex","title":"FreeRTOS 互斥量","phase":"concurrency","prerequisites":["freertos-tasks"],"concepts":["互斥","共享资源"],"tags":["freertos","concurrency"],"experimentKey":"12-freertos-mutex","source":"core"},
+    {"id":"freertos-binary-semaphore","title":"FreeRTOS 二值信号量","phase":"concurrency","prerequisites":["freertos-tasks"],"concepts":["信号量","事件同步"],"tags":["freertos","concurrency"],"experimentKey":"13-freertos-semaphore","source":"core"},
+    {"id":"freertos-counting-semaphore","title":"FreeRTOS 计数信号量","phase":"concurrency","prerequisites":["freertos-binary-semaphore"],"concepts":["计数信号量","资源池"],"tags":["freertos","concurrency"],"experimentKey":"14-freertos-counting-semaphore","source":"core"},
+    {"id":"freertos-event-group","title":"FreeRTOS 事件组","phase":"concurrency","prerequisites":["freertos-binary-semaphore"],"concepts":["事件位","多条件同步"],"tags":["freertos","concurrency"],"experimentKey":"15-freertos-event-group","source":"core"},
+    {"id":"freertos-software-timer","title":"FreeRTOS 软件定时器","phase":"concurrency","prerequisites":["freertos-binary-semaphore"],"concepts":["软件定时器","回调"],"tags":["freertos","timing"],"experimentKey":"16-freertos-software-timer","source":"core"},
+    {"id":"freertos-task-notify","title":"FreeRTOS 任务通知","phase":"concurrency","prerequisites":["freertos-tasks"],"concepts":["任务通知","轻量通信"],"tags":["freertos","concurrency"],"experimentKey":"17-freertos-task-notify","source":"core"},
+    {"id":"watchdog","title":"任务看门狗","phase":"reliability-and-power","prerequisites":["freertos-tasks"],"concepts":["看门狗","故障恢复"],"tags":["reliability","freertos"],"experimentKey":"18-watchdog","source":"core"},
+    {"id":"deep-sleep","title":"深度睡眠","phase":"reliability-and-power","prerequisites":["gpio-output"],"concepts":["深度睡眠","RTC 唤醒"],"tags":["low-power","internals"],"experimentKey":"19-deep-sleep","source":"core"},
+    {"id":"running-led","title":"多 LED 流水灯","phase":"applications","prerequisites":["gpio-output"],"concepts":["数组","多路 GPIO"],"tags":["applications","gpio"],"experimentKey":"20-led-running","source":"core"},
+    {"id":"breathing-led","title":"PWM 呼吸灯","phase":"applications","prerequisites":["adc-pwm","nonblocking-time"],"concepts":["PWM 渐变","非阻塞动画"],"tags":["applications","pwm","timing"],"experimentKey":"21-pwm-breathing-led","source":"core"}
+  ]
+}
