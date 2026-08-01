@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-08-01T11:30:38.499Z",
+  "experiments": {
+    "01-blink": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "GPIO 输出",
+        "板载 LED 引脚 (GPIO2)"
+      ]
+    },
+    "02-button-led": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "GPIO 输入（上拉 / 下拉）",
+        "按键检测",
+        "GPIO 输出"
+      ]
+    },
+    "03-adc-serial": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "ADC 模拟输入",
+        "analogRead",
+        "12 位分辨率",
+        "串口打印"
+      ]
+    },
+    "04-adc-pwm-led": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "ADC 模拟输入",
+        "PWM 输出",
+        "analogWrite",
+        "map 映射",
+        "传感器控制输出"
+      ]
+    },
+    "05-serial-cmd-led": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "串口输入",
+        "Serial.available()",
+        "Serial.parseInt()",
+        "PWM 输出"
+      ]
+    },
+    "06-gpio-interrupt": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "GPIO 中断",
+        "attachInterrupt",
+        "FALLING 边沿",
+        "volatile 标志",
+        "IRAM_ATTR"
+      ]
+    },
+    "07-nonblocking-blink": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "millis()",
+        "非阻塞",
+        "时间片",
+        "替代 delay()"
+      ]
+    },
+    "08-timer-interrupt": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "硬件定时器",
+        "timerBegin",
+        "timerAttachInterrupt",
+        "timerAlarmWrite",
+        "周期性 ISR"
+      ]
+    },
+    "09-button-debounce": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "软件防抖",
+        "GPIO 中断 + millis()",
+        "抖动与去抖思路"
+      ]
+    },
+    "10-freertos-tasks": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "FreeRTOS",
+        "xTaskCreate",
+        "vTaskDelay",
+        "多任务并行"
+      ]
+    },
+    "11-freertos-queue": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "FreeRTOS 队列",
+        "xQueueCreate",
+        "xQueueSend",
+        "xQueueReceive",
+        "任务间通信"
+      ]
+    },
+    "12-freertos-mutex": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "互斥量",
+        "xSemaphoreCreateMutex",
+        "xSemaphoreTake/Give",
+        "共享资源保护"
+      ]
+    },
+    "13-freertos-semaphore": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "二值信号量",
+        "xSemaphoreCreateBinary",
+        "Give/Take",
+        "事件通知"
+      ]
+    },
+    "14-freertos-counting-semaphore": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "计数信号量",
+        "xSemaphoreCreateCounting",
+        "资源池",
+        "多次 Give 累加"
+      ]
+    },
+    "15-freertos-event-group": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "事件组",
+        "xEventGroupCreate",
+        "SetBits",
+        "WaitBits",
+        "多条件组合等待"
+      ]
+    },
+    "16-freertos-software-timer": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "软件定时器",
+        "xTimerCreate",
+        "xTimerStart",
+        "定时器回调",
+        "定时器服务任务"
+      ]
+    },
+    "17-freertos-task-notify": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "任务通知",
+        "xTaskNotify",
+        "xTaskNotifyWait",
+        "一对一轻量通知",
+        "可带一个值"
+      ]
+    },
+    "18-watchdog": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "任务看门狗",
+        "esp_task_wdt_init",
+        "esp_task_wdt_add",
+        "esp_task_wdt_reset"
+      ]
+    },
+    "19-deep-sleep": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "深度睡眠",
+        "esp_sleep_enable_timer_wakeup",
+        "esp_deep_sleep_start",
+        "唤醒原因"
+      ]
+    },
+    "20-led-running": {
+      "status": "unassessed",
+      "mastery": null,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "多路 GPIO 输出",
+        "数组管理引脚",
+        "流水灯逻辑"
+      ]
+    }
+  },
+  "recentSessions": []
+}
