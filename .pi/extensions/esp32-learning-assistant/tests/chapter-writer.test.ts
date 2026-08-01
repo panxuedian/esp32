@@ -27,11 +27,14 @@ test("selects the next two digit experiment id", () => {
 test("creates exactly one chapter and updates indexes and roadmap", async () => {
   const root = await fixture();
   const base = await captureChapterBase(root);
-  const result = await applyChapterProposal(root, chapterProposal, base);
+  const withPlaceholder = { ...chapterProposal, files: { ...chapterProposal.files, mainCpp: `${chapterProposal.files.mainCpp}\n// CONNECTION NN\n` } };
+  const result = await applyChapterProposal(root, withPlaceholder, base);
   assert.equal(result.experimentKey, "21-freertos-priority");
   const dir = join(root, "experiments", result.experimentKey);
   assert.equal((await readFile(join(dir, "README.md"), "utf8")).includes("实验 21"), true);
-  assert.equal((await readFile(join(dir, "src", "main.cpp"), "utf8")).startsWith("\ufeff"), false);
+  const source = await readFile(join(dir, "src", "main.cpp"), "utf8");
+  assert.equal(source.startsWith("\ufeff"), false);
+  assert.match(source, /CONNECTION 21/);
   assert.match(await readFile(join(root, "README.md"), "utf8"), /21-freertos-priority/);
   assert.match(await readFile(join(root, "experiments", "README.md"), "utf8"), /21-freertos-priority/);
   const roadmap = JSON.parse(await readFile(join(root, "learning", "roadmap.json"), "utf8")) as LearningRoadmap;

@@ -72,7 +72,7 @@ export async function applyChapterProposal(root: string, proposal: ChapterPropos
   const experimentKey = `${number}-${proposal.slug}`;
   const directory = join(root, "experiments", experimentKey);
   if (await exists(directory)) throw new Error(`Destination already exists: ${experimentKey}`);
-  const substitute = (text: string) => text.replaceAll("NN", number);
+  const substitute = (text: string) => text.replace(/\bNN\b/g, number);
   const roadmap = addRoadmapNode(JSON.parse(roadmapText) as LearningRoadmap, experimentKey, proposal);
   const nextRootReadme = insertRootIndex(rootReadme, experimentKey, proposal);
   const nextExperimentsReadme = insertExperimentIndex(experimentsReadme, experimentKey, proposal);
