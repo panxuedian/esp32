@@ -120,3 +120,28 @@ export interface LearnerProfile {
   focusTags: string[];
   updatedAt: string;
 }
+
+export interface ChapterFiles {
+  platformioIni: string;
+  wokwiToml: string;
+  diagramJson: string;
+  mainCpp: string;
+  readme: string;
+}
+
+export interface ChapterProposal {
+  schemaVersion: 1;
+  title: string;
+  slug: string;
+  objective: string;
+  rationale: string;
+  phase: RoadmapPhase;
+  prerequisites: string[];
+  concepts: string[];
+  tags: string[];
+  observableBehavior: string;
+  exercise: string;
+  pitfalls: string[];
+  routeAfter: string | null;
+  files: ChapterFiles;
+}
