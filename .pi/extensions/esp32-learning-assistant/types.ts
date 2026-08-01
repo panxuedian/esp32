@@ -86,3 +86,37 @@ export interface LearningProgress {
   experiments: Record<string, ExperimentProgress>;
   recentSessions: LearningSessionSummary[];
 }
+
+export type RoadmapPhase = "foundations" | "io-and-timing" | "interrupts" | "concurrency" | "reliability-and-power" | "applications";
+export type RoadmapNodeSource = "core" | "ai";
+export type RoadmapNodeState = "completed" | "learning" | "available" | "locked" | "planned";
+
+export interface RoadmapNode {
+  id: string;
+  title: string;
+  phase: RoadmapPhase;
+  prerequisites: string[];
+  concepts: string[];
+  tags: string[];
+  experimentKey: string | null;
+  source: RoadmapNodeSource;
+}
+
+export interface LearningRoadmap {
+  schemaVersion: 1;
+  baseVersion: number;
+  goal: string;
+  nodes: RoadmapNode[];
+}
+
+export interface RoadmapViewNode extends RoadmapNode {
+  state: RoadmapNodeState;
+  unmetPrerequisites: string[];
+}
+
+export interface LearnerProfile {
+  schemaVersion: 1;
+  goal: string;
+  focusTags: string[];
+  updatedAt: string;
+}
