@@ -19,6 +19,7 @@ bootloader.bin
 # 缓存
 .cache/
 .worktrees/
+.pi/learning-assistant/
 
 # 系统
 .DS_Store
