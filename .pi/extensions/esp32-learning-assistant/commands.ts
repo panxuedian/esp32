@@ -5,6 +5,7 @@ import type {
   ExtensionCommandContext,
   ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
+import { showLearningDashboard } from "./dashboard.ts";
 import {
   experimentFromChangedPaths,
   experimentFromCwd,
@@ -300,6 +301,11 @@ export function registerLearningCommands(pi: ExtensionAPI, runtime: LearningRunt
         notify(ctx, `保存失败，草稿已保留：${(error as Error).message}`, "error");
       }
     },
+  });
+
+  pi.registerCommand("learn-dashboard", {
+    description: "打开 ESP32 学习进度总览",
+    handler: async (_args, ctx) => showLearningDashboard(ctx, runtime),
   });
 
   pi.registerCommand("learn-review", {

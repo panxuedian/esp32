@@ -5,7 +5,8 @@ import {
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 import { runPlatformioBuild } from "./build.ts";
-import { formatLearningStatus, registerLearningCommands, type LearningRuntime } from "./commands.ts";
+import { registerLearningCommands, type LearningRuntime } from "./commands.ts";
+import { renderWidgetLines } from "./dashboard.ts";
 import { discoverExperiments, loadExperimentContext } from "./experiments.ts";
 import { captureGitSnapshot, diffGitSnapshot } from "./git.ts";
 import { deleteDraft, loadDraft, loadProgress, saveDraft } from "./state.ts";
@@ -23,8 +24,7 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
         ctx.ui.setWidget("esp32-learning", undefined);
         return;
       }
-      const lines = formatLearningStatus(runtime).split("\n");
-      ctx.ui.setWidget("esp32-learning", [lines[0], lines[1], lines.at(-1)!]);
+      ctx.ui.setWidget("esp32-learning", renderWidgetLines(runtime));
     },
     async persistDraft(session) {
       runtime.active = session;
