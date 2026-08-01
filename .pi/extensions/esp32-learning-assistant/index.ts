@@ -5,10 +5,15 @@ import {
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 import { runPlatformioBuild } from "./build.ts";
+import { loadChapterDraft, saveChapterDraft } from "./chapter-draft.ts";
 import { registerLearningCommands, type LearningRuntime } from "./commands.ts";
 import { renderWidgetLines } from "./dashboard.ts";
 import { discoverExperiments, loadExperimentContext } from "./experiments.ts";
 import { captureGitSnapshot, diffGitSnapshot } from "./git.ts";
+import { loadPersonalizedRoadmap, loadProfile } from "./profile.ts";
+import { deriveRoadmap, loadBaseRoadmap, mergeRoadmap } from "./roadmap.ts";
+import { recommendRoadmapNext } from "./recommend.ts";
+import { registerRoadmapTools } from "./roadmap-tools.ts";
 import { deleteDraft, loadDraft, loadProgress, saveDraft } from "./state.ts";
 import { registerLearningTools } from "./tools.ts";
 
@@ -19,6 +24,13 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
     experiments: [],
     progress: { schemaVersion: 1, updatedAt: new Date(0).toISOString(), experiments: {}, recentSessions: [] },
     active: null,
+    profile: { schemaVersion: 1, goal: "", focusTags: ["foundations"], updatedAt: new Date(0).toISOString() },
+    roadmap: { schemaVersion: 1, baseVersion: 1, goal: "", nodes: [] },
+    roadmapView: [],
+    chapterDraft: null,
+    refreshRoadmap() {
+      runtime.roadmapView = deriveRoadmap(runtime.roadmap, runtime.experiments, runtime.progress, runtime.active);
+    },
     refreshWidget(ctx) {
       if (!runtime.active) {
         ctx.ui.setWidget("esp32-learning", undefined);
@@ -84,6 +96,20 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
       if (currentContext) runtime.refreshWidget(currentContext);
     },
   });
+  registerRoadmapTools(pi, {
+    getProfile: () => runtime.profile,
+    getRoadmap: () => runtime.roadmap,
+    getView: () => runtime.roadmapView,
+    getRecommendation: () => recommendRoadmapNext(runtime.roadmapView, runtime.profile, runtime.active),
+    getExperiments: () => runtime.experiments,
+    getDraft: () => runtime.chapterDraft,
+    saveDraft: async (proposal) => {
+      const path = join(runtime.root, ".pi", "learning-assistant", "chapter-draft.json");
+      await withFileMutationQueue(path, () => saveChapterDraft(runtime.root, proposal));
+      runtime.chapterDraft = proposal;
+    },
+    onUpdated: () => { if (currentContext) runtime.refreshWidget(currentContext); },
+  });
 
   pi.on("session_start", async (_event, ctx) => {
     currentContext = ctx;
@@ -97,6 +123,11 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
       runtime.experiments = await discoverExperiments(runtime.root);
       runtime.progress = await loadProgress(runtime.root, runtime.experiments);
       runtime.active = await loadDraft(runtime.root);
+      runtime.profile = await loadProfile(runtime.root);
+      const baseRoadmap = await loadBaseRoadmap(runtime.root);
+      runtime.roadmap = mergeRoadmap(await loadPersonalizedRoadmap(runtime.root, baseRoadmap), baseRoadmap);
+      runtime.chapterDraft = await loadChapterDraft(runtime.root);
+      runtime.refreshRoadmap();
     } catch (error) {
       ctx.ui.notify(`学习助手初始化失败：${(error as Error).message}`, "error");
       return;
@@ -121,6 +152,8 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
     currentContext = ctx;
     if (!runtime.root) return;
     runtime.active = await loadDraft(runtime.root);
+    runtime.chapterDraft = await loadChapterDraft(runtime.root);
+    runtime.refreshRoadmap();
     runtime.refreshWidget(ctx);
   });
 

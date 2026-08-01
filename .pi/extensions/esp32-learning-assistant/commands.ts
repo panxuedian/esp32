@@ -25,6 +25,10 @@ import type {
   GitSnapshot,
   LearningProgress,
   NoteKind,
+  LearnerProfile,
+  LearningRoadmap,
+  RoadmapViewNode,
+  ChapterProposal,
 } from "./types.ts";
 
 export interface LearningRuntime {
@@ -32,6 +36,11 @@ export interface LearningRuntime {
   experiments: ExperimentInfo[];
   progress: LearningProgress;
   active: ActiveSession | null;
+  profile: LearnerProfile;
+  roadmap: LearningRoadmap;
+  roadmapView: RoadmapViewNode[];
+  chapterDraft: ChapterProposal | null;
+  refreshRoadmap(): void;
   refreshWidget(ctx: ExtensionContext): void;
   persistDraft(session: ActiveSession): Promise<void>;
   clearDraft(): Promise<void>;
