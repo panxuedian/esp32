@@ -18,6 +18,7 @@ bootloader.bin
 
 # 缓存
 .cache/
+.worktrees/
 
 # 系统
 .DS_Store
