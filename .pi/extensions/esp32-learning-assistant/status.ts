@@ -1,5 +1,5 @@
 import type { LearningRuntime } from "./commands.ts";
-import { recommendNext } from "./recommend.ts";
+import { recommendNext, recommendRoadmapNext } from "./recommend.ts";
 
 const phaseLabel = {
   introduction: "知识导览",
@@ -15,10 +15,11 @@ export function formatLearningStatus(runtime: LearningRuntime, now = new Date())
   const recommendation = recommendNext(runtime.experiments, runtime.progress, runtime.active);
   if (!runtime.active) {
     const assessed = Object.values(runtime.progress.experiments).filter((item) => item.status !== "unassessed").length;
+    const route = runtime.roadmapView?.length ? recommendRoadmapNext(runtime.roadmapView, runtime.profile, null) : null;
     return [
       "ESP32 学习助手：当前没有进行中的学习",
       `已评估：${assessed}/${runtime.experiments.length}`,
-      `建议：${recommendation.text}`,
+      `建议：${route?.text ?? recommendation.text}`,
     ].join("\n");
   }
   const experiment = runtime.experiments.find((item) => item.key === runtime.active?.experimentKey);

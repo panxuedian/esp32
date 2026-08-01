@@ -15,6 +15,7 @@ import { deriveRoadmap, loadBaseRoadmap, mergeRoadmap } from "./roadmap.ts";
 import { registerRoadmapCommands } from "./roadmap-commands.ts";
 import { recommendRoadmapNext } from "./recommend.ts";
 import { registerRoadmapTools } from "./roadmap-tools.ts";
+import { renderRoadmapWidgetLines } from "./roadmap-ui.ts";
 import { deleteDraft, loadDraft, loadProgress, saveDraft } from "./state.ts";
 import { registerLearningTools } from "./tools.ts";
 
@@ -34,11 +35,7 @@ export default function esp32LearningAssistant(pi: ExtensionAPI): void {
       runtime.roadmapView = deriveRoadmap(runtime.roadmap, runtime.experiments, runtime.progress, runtime.active);
     },
     refreshWidget(ctx) {
-      if (!runtime.active) {
-        ctx.ui.setWidget("esp32-learning", undefined);
-        return;
-      }
-      ctx.ui.setWidget("esp32-learning", renderWidgetLines(runtime));
+      ctx.ui.setWidget("esp32-learning", runtime.active ? renderWidgetLines(runtime) : renderRoadmapWidgetLines(runtime));
     },
     async persistDraft(session) {
       runtime.active = session;

@@ -1,5 +1,5 @@
 import type { LearningRuntime } from "./commands.ts";
-import { recommendNext, type Recommendation } from "./recommend.ts";
+import { recommendNext, recommendRoadmapNext, type Recommendation } from "./recommend.ts";
 import type { LearningSessionSummary } from "./types.ts";
 
 export interface DashboardRow {
@@ -19,6 +19,13 @@ export interface DashboardModel {
   rows: DashboardRow[];
   recentSessions: LearningSessionSummary[];
   recommendation: Recommendation;
+  goal: string;
+  routeTotal: number;
+  routeCompleted: number;
+  routeAvailable: number;
+  routePlanned: number;
+  routeRecommendation: string;
+  pendingProposal: boolean;
 }
 
 const statusLabel = { unassessed: "未评估", learning: "学习中", completed: "已完成" } as const;
@@ -46,6 +53,13 @@ export function createDashboardModel(runtime: LearningRuntime): DashboardModel {
     rows,
     recentSessions: [...runtime.progress.recentSessions].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt)).slice(0, 10),
     recommendation: recommendNext(runtime.experiments, runtime.progress, runtime.active),
+    goal: runtime.profile?.goal ?? "",
+    routeTotal: runtime.roadmapView?.length ?? 0,
+    routeCompleted: runtime.roadmapView?.filter((node) => node.state === "completed").length ?? 0,
+    routeAvailable: runtime.roadmapView?.filter((node) => node.state === "available").length ?? 0,
+    routePlanned: runtime.roadmapView?.filter((node) => node.state === "planned").length ?? 0,
+    routeRecommendation: runtime.roadmapView ? recommendRoadmapNext(runtime.roadmapView, runtime.profile, runtime.active).text : "",
+    pendingProposal: Boolean(runtime.chapterDraft),
   };
 }
 
@@ -58,6 +72,9 @@ export function renderDashboardText(model: DashboardModel, width = 100): string 
   const lines = [
     "ESP32 学习总览",
     `已评估 ${model.assessed}/${model.total} | 已完成 ${model.completed}/${model.total}`,
+    `路线：${model.routeCompleted}/${model.routeTotal} | 可学习 ${model.routeAvailable} | 待创建 ${model.routePlanned}`,
+    `目标：${model.goal || "完整基础路线"}`,
+    `路线建议：${model.routeRecommendation}${model.pendingProposal ? " | 已有待应用提案" : ""}`,
     "",
     "实验                         状态    掌握  构建    仿真",
     ...model.rows.map((row) => `${row.current ? ">" : " "} ${row.key} ${row.title} | ${row.status} | ${row.mastery} | ${row.build} | ${row.simulation}`),

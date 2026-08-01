@@ -16,7 +16,13 @@ const progress: LearningProgress = {
 };
 
 function runtime(active: ActiveSession | null = null): LearningRuntime {
-  return { root: "/repo", experiments, progress, active } as LearningRuntime;
+  return {
+    root: "/repo", experiments, progress, active,
+    profile: { schemaVersion: 1, goal: "学习 FreeRTOS", focusTags: ["freertos"], updatedAt: "" },
+    roadmap: { schemaVersion: 1, baseVersion: 1, goal: "", nodes: [] },
+    roadmapView: [{ id: "new", title: "新章节", phase: "concurrency", prerequisites: [], concepts: [], tags: ["freertos"], experimentKey: null, source: "ai", state: "planned", unmetPrerequisites: [] }],
+    chapterDraft: null,
+  } as LearningRuntime;
 }
 
 test("creates ordered dashboard rows and counts", () => {
@@ -28,12 +34,16 @@ test("creates ordered dashboard rows and counts", () => {
   assert.equal(model.rows[0].status, "已完成");
   assert.equal(model.rows[1].status, "未评估");
   assert.equal(model.recentSessions[0].experimentKey, "01-exp");
+  assert.equal(model.routePlanned, 1);
+  assert.equal(model.goal, "学习 FreeRTOS");
 });
 
 test("renders bounded text and three-line active widget", () => {
   const text = renderDashboardText(createDashboardModel(runtime()), 50);
   assert.ok(text.split("\n").every((line) => line.length <= 50));
   assert.match(text, /推荐/);
+  assert.match(text, /路线/);
+  assert.match(text, /待创建/);
 
   const active = {
     schemaVersion: 1,
