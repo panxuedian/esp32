@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-01T11:30:38.499Z",
+  "updatedAt": "2026-08-02T02:33:45.873Z",
   "experiments": {
     "01-blink": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -15,8 +15,8 @@
       ]
     },
     "02-button-led": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -28,8 +28,8 @@
       ]
     },
     "03-adc-serial": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -42,8 +42,8 @@
       ]
     },
     "04-adc-pwm-led": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -57,8 +57,8 @@
       ]
     },
     "05-serial-cmd-led": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -71,8 +71,8 @@
       ]
     },
     "06-gpio-interrupt": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -86,8 +86,8 @@
       ]
     },
     "07-nonblocking-blink": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -100,8 +100,8 @@
       ]
     },
     "08-timer-interrupt": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -115,8 +115,8 @@
       ]
     },
     "09-button-debounce": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -128,22 +128,24 @@
       ]
     },
     "10-freertos-tasks": {
-      "status": "unassessed",
-      "mastery": null,
-      "lastStudiedAt": null,
-      "sessionCount": 0,
+      "status": "completed",
+      "mastery": 3,
+      "lastStudiedAt": "2026-08-02T02:31:53.026Z",
+      "sessionCount": 1,
       "build": "unknown",
-      "simulation": "not_checked",
+      "simulation": "passed",
       "knowledgePoints": [
-        "FreeRTOS",
-        "xTaskCreate",
-        "vTaskDelay",
-        "多任务并行"
+        "Arduino-ESP32 的 setup()/loop() 运行在 FreeRTOS 的 loopTask 中",
+        "xTaskCreate() 创建任务栈、TCB、优先级和初始执行现场",
+        "vTaskDelay(pdMS_TO_TICKS(ms)) 使当前任务进入阻塞态并让出 CPU",
+        "Tick 中断到期后把延时任务重新放回就绪队列",
+        "上下文切换通过任务栈保存/恢复寄存器、栈指针和程序计数器",
+        "同优先级任务可按时间片调度，高优先级就绪任务可抢占低优先级任务"
       ]
     },
     "11-freertos-queue": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -157,8 +159,8 @@
       ]
     },
     "12-freertos-mutex": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -171,8 +173,8 @@
       ]
     },
     "13-freertos-semaphore": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -185,8 +187,8 @@
       ]
     },
     "14-freertos-counting-semaphore": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -199,8 +201,8 @@
       ]
     },
     "15-freertos-event-group": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -214,8 +216,8 @@
       ]
     },
     "16-freertos-software-timer": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -229,8 +231,8 @@
       ]
     },
     "17-freertos-task-notify": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -244,8 +246,8 @@
       ]
     },
     "18-watchdog": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -258,22 +260,23 @@
       ]
     },
     "19-deep-sleep": {
-      "status": "unassessed",
-      "mastery": null,
-      "lastStudiedAt": null,
-      "sessionCount": 0,
+      "status": "completed",
+      "mastery": 3,
+      "lastStudiedAt": "2026-08-01T15:20:55.557Z",
+      "sessionCount": 1,
       "build": "unknown",
-      "simulation": "not_checked",
+      "simulation": "passed",
       "knowledgePoints": [
-        "深度睡眠",
-        "esp_sleep_enable_timer_wakeup",
-        "esp_deep_sleep_start",
-        "唤醒原因"
+        "esp_sleep_enable_timer_wakeup() 以微秒配置 RTC 定时唤醒",
+        "esp_deep_sleep_start() 进入深度睡眠且不会返回",
+        "esp_sleep_get_wakeup_cause() 区分首次上电和不同唤醒源",
+        "RTC_DATA_ATTR 将少量状态放入可跨深度睡眠保留的 RTC 内存",
+        "低功耗模式需要在功耗、唤醒延迟、状态保留和初始化成本之间权衡"
       ]
     },
     "20-led-running": {
-      "status": "unassessed",
-      "mastery": null,
+      "status": "completed",
+      "mastery": 3,
       "lastStudiedAt": null,
       "sessionCount": 0,
       "build": "unknown",
@@ -283,7 +286,33 @@
         "数组管理引脚",
         "流水灯逻辑"
       ]
+    },
+    "21-pwm-breathing-led": {
+      "status": "completed",
+      "mastery": 3,
+      "lastStudiedAt": null,
+      "sessionCount": 0,
+      "build": "unknown",
+      "simulation": "not_checked",
+      "knowledgePoints": [
+        "PWM 占空比",
+        "亮度渐变",
+        "非阻塞时序"
+      ]
     }
   },
-  "recentSessions": []
+  "recentSessions": [
+    {
+      "finishedAt": "2026-08-02T02:31:53.026Z",
+      "experimentKey": "10-freertos-tasks",
+      "title": "FreeRTOS 多任务",
+      "mastery": 1
+    },
+    {
+      "finishedAt": "2026-08-01T15:20:55.557Z",
+      "experimentKey": "19-deep-sleep",
+      "title": "深度睡眠（定时唤醒）",
+      "mastery": 1
+    }
+  ]
 }
