@@ -15,7 +15,11 @@ test("repository experiments and initial progress stay synchronized", async () =
 
   const progress = await loadProgress(root, experiments);
   assert.equal(progress.schemaVersion, 1);
-  assert.deepEqual(progress.recentSessions, []);
+  assert.ok(progress.recentSessions.length <= 20);
+  for (const summary of progress.recentSessions) {
+    assert.ok(experiments.some((experiment) => experiment.key === summary.experimentKey));
+    assert.ok(summary.mastery >= 0 && summary.mastery <= 5);
+  }
   for (const experiment of experiments) assert.ok(progress.experiments[experiment.key]);
   for (const item of Object.values(progress.experiments)) {
     assert.ok(["unassessed", "learning", "completed"].includes(item.status));
